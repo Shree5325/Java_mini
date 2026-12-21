@@ -18,12 +18,12 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Login to GHCR
+      - name: Login to GHCR using PAT
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          username: Shree5325
+          password: ${{ secrets.GHCR_TOKEN }}
 
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v6
