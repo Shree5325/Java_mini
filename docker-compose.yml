@@ -10,6 +10,20 @@ services:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: java-mini-app
+    depends_on:
+      db:
+        condition: service_healthy
+    stdin_open: true
+    tty: true
 
 volumes:
   mysql_data:
